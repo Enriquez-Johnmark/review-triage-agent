@@ -22,28 +22,34 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { CRASH, causeColours, OTHER } from "@/lib/causes"
 import { causeName, percent, weekLabel } from "@/lib/format"
 
-/** Seven fixed colours, in order. */
-const SERIES = Array.from({ length: 7 }, (_, index) => `var(--series-${index + 1})`)
-const OTHER = "other causes"
+const FOLDED = "other causes"
 
 const axis = { fontSize: 12, fill: "var(--muted-foreground)" }
 
-/** The app's first seven causes each own one colour, always the same, so a
- *  cause never changes colour as others come and go; any later causes are
- *  folded into "Other causes". */
+/** Each cause keeps one colour, always the same, so a cause never changes
+ *  colour as others come and go (`causeColours`). Crash is stacked first, on
+ *  the baseline; causes without a colour of their own are folded, with
+ *  `other`, into "Other causes" on top. */
 export function foldCauses(bars: readonly WeekBar[], causes: readonly CauseName[]) {
-  const coloured = causes.slice(0, SERIES.length).map((cause) => cause.id)
+  const colours = causeColours(causes)
   const seen = new Set(bars.flatMap((bar) => Object.keys(bar.counts)))
-  const shown = coloured
-    .map((id, slot) => ({ id, colour: SERIES[slot] }))
-    .filter((cause) => seen.has(cause.id))
-  const folded = [...seen].some((id) => !coloured.includes(id))
+  const folded = [...seen].some((id) => !colours.get(id))
+  const keyOf = (id: string) => (colours.get(id) && !(folded && id === OTHER) ? id : FOLDED)
+  const order = [
+    ...causes.filter((cause) => cause.id === CRASH),
+    ...causes.filter((cause) => cause.id !== CRASH && cause.id !== OTHER),
+    ...causes.filter((cause) => cause.id === OTHER),
+  ]
+  const shown = order
+    .filter((cause) => seen.has(cause.id) && keyOf(cause.id) === cause.id)
+    .map((cause) => ({ id: cause.id, colour: colours.get(cause.id) ?? "var(--cause-other)" }))
   const rows = bars.map((bar) => {
     const row: Record<string, number | string> = { week: weekLabel(bar.week) }
     for (const [cause, count] of Object.entries(bar.counts)) {
-      const key = coloured.includes(cause) ? cause : OTHER
+      const key = keyOf(cause)
       row[key] = Number(row[key] ?? 0) + count
     }
     return row
@@ -60,7 +66,7 @@ export function CausesByWeekChart({ bars, causes }: { bars: WeekBar[]; causes: C
       name: causeName(causes, cause.id),
       colour: cause.colour,
     })),
-    ...(folded ? [{ key: OTHER, name: "Other causes", colour: "var(--series-other)" }] : []),
+    ...(folded ? [{ key: FOLDED, name: "Other causes", colour: "var(--cause-other)" }] : []),
   ]
   return (
     <figure className="space-y-2">
@@ -152,9 +158,9 @@ export function CrashShareChart({ points }: { points: VersionPoint[] }) {
             />
             <Line
               dataKey="percent"
-              stroke="var(--series-1)"
+              stroke="var(--cause-crash)"
               strokeWidth={2}
-              dot={{ r: 4, strokeWidth: 2, stroke: "var(--card)", fill: "var(--series-1)" }}
+              dot={{ r: 4, strokeWidth: 2, stroke: "var(--card)", fill: "var(--cause-crash)" }}
               isAnimationActive={false}
             />
           </LineChart>
