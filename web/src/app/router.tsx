@@ -4,6 +4,12 @@ import { Shell } from "@/app/shell"
 
 const Loading = () => <p className="p-6 text-sm text-muted-foreground">Loading…</p>
 
+const NoSuchPage = () => (
+  <p className="rounded-xl bg-card px-4 py-8 text-center text-sm text-muted-foreground ring-1 ring-foreground/10">
+    No such page.
+  </p>
+)
+
 /** Each page is loaded when first visited. */
 export const router = createBrowserRouter([
   {
@@ -38,7 +44,7 @@ export const router = createBrowserRouter([
           Component: (await import("@/features/settings/settings-page")).SettingsPage,
         }),
       },
-      { path: "*", Component: () => <p>No such page.</p> },
+      { path: "*", Component: NoSuchPage },
     ],
   },
 ])

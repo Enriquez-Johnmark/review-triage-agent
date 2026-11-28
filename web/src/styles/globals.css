@@ -88,10 +88,10 @@
     --border: oklch(0.32 0.025 258);
     --input: oklch(0.38 0.03 258);
     --ring: oklch(0.7 0.13 250);
-    --bar: oklch(0.14 0.035 258);
-    --bar-foreground: oklch(0.96 0.01 255);
-    --bar-muted: oklch(0.75 0.03 255);
-    --bar-hover: oklch(0.22 0.04 258);
+    --bar: oklch(0.25 0.05 256);
+    --bar-foreground: oklch(0.97 0.01 255);
+    --bar-muted: oklch(0.8 0.035 255);
+    --bar-hover: oklch(0.31 0.055 256);
     --bar-mark: oklch(0.8 0.1 235);
     --spike: oklch(0.7 0.17 24);
     --spike-wash: oklch(0.7 0.17 24 / 0.14);
