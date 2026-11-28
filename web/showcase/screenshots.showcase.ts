@@ -44,7 +44,7 @@ test("desktop", async ({ browser }, testInfo) => {
 
   // Claude drafts the reply that is approved (needs the API key).
   await page.getByRole("button", { name: "Draft again with Claude" }).click()
-  await page.getByText("✓ Keeps every rule").waitFor({ timeout: 60_000 })
+  await page.getByText("Keeps every rule", { exact: true }).waitFor({ timeout: 60_000 })
   await page.getByRole("button", { name: "Approve this text" }).click()
   await page.getByRole("button", { name: "Post" }).waitFor()
   await shot(page, "desktop-5-approved")

@@ -17,7 +17,7 @@ async function claudeDraftKeepsEveryRule(page: Page) {
     .getByText(/Keeps every rule|For a person to write|Rules broken/)
     .first()
     .waitFor({ timeout: 60_000 })
-  if (!(await page.getByText("✓ Keeps every rule").isVisible()))
+  if (!(await page.getByText("Keeps every rule", { exact: true }).isVisible()))
     throw new Error("Claude's draft broke a rule; record again")
 }
 
