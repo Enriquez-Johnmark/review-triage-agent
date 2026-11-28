@@ -14,7 +14,9 @@
 
    The cause palette is validated for colour-blind separation in stack order
    (crash, slots 1–8, other) with the dataviz skill's validator, light on
-   white and dark on the dark card. */
+   white and dark on the dark card. Crash is a deeper crimson than the
+   validator's default red, and the dark pink a lighter one, so that no other
+   cause reads as red: orange and pink stay at least ΔE 12 from it. */
 :root {
   color-scheme: light;
   --background: oklch(0.968 0.007 250);
@@ -49,7 +51,7 @@
   --spike: oklch(0.53 0.2 26);
   --spike-wash: oklch(0.6 0.2 26 / 0.1);
   /* Causes: crash, eight slots in order, other. */
-  --cause-crash: #ec4647;
+  --cause-crash: #c8283a;
   --cause-1: #257de0;
   --cause-2: #f47230;
   --cause-3: #00b894;
@@ -95,12 +97,12 @@
     --bar-mark: oklch(0.8 0.1 235);
     --spike: oklch(0.7 0.17 24);
     --spike-wash: oklch(0.7 0.17 24 / 0.14);
-    --cause-crash: #eb6263;
+    --cause-crash: #cc3143;
     --cause-1: #338ced;
     --cause-2: #e76624;
     --cause-3: #00a888;
     --cause-4: #9887ef;
-    --cause-5: #e24d8b;
+    --cause-5: #e86aa3;
     --cause-6: #d28e05;
     --cause-7: #1aa6c8;
     --cause-8: #0aac23;
