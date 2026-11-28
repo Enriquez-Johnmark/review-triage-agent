@@ -304,12 +304,12 @@ function WeekTip({
       {counted.length === 0 ? (
         <p className="text-muted-foreground">No sorted reviews.</p>
       ) : (
-        <ul className="space-y-0.5 tabular-nums">
+        <ul className="space-y-0.5">
           {counted.map((s) => (
             <li key={s.key} className="flex items-center gap-1.5">
               <span className="size-2 shrink-0 rounded-[2px]" style={{ background: s.colour }} />
               <span className="flex-1">{s.name}</span>
-              <span>{String(row[s.key])}</span>
+              <span className="tabular-nums">{String(row[s.key])}</span>
             </li>
           ))}
         </ul>

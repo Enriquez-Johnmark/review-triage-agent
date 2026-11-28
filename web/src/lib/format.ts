@@ -21,5 +21,3 @@ export const weekLabel = (week: string) =>
 
 export const causeName = (causes: readonly CauseName[], id: string | null | undefined) =>
   id ? (causes.find((cause) => cause.id === id)?.label ?? id) : "Needs a person"
-
-export const stars = (count: number) => "★".repeat(count) + "☆".repeat(5 - count)
