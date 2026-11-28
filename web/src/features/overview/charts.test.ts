@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { foldCauses } from "@/features/overview/charts"
+import { foldCauses, spikeRuns } from "@/features/overview/charts"
 
 const named = (ids: string[]) => ids.map((id) => ({ id, label: id.toUpperCase() }))
 
@@ -44,5 +44,29 @@ describe("the causes chart", () => {
     const withOthers = foldCauses([{ week: "2026-11-02", counts: { a: 4, c: 1 } }], causes).shown
     expect(alone).toEqual([{ id: "c", colour: "var(--cause-3)" }])
     expect(withOthers.find((cause) => cause.id === "c")?.colour).toBe("var(--cause-3)")
+  })
+})
+
+describe("the spike warnings on the causes chart", () => {
+  const weeks = ["2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16"].map((week) => ({
+    week,
+    counts: {},
+  }))
+  const spike = (cause: string, week: string) => ({ cause, week, count: 6, previousAverage: 1 })
+
+  it("joins a cause's spikes in consecutive weeks into one warning from its onset", () => {
+    const runs = spikeRuns(weeks, [
+      spike("crash", "2026-11-16"),
+      spike("crash", "2026-11-09"),
+      spike("fees", "2026-10-26"),
+    ])
+    expect(runs).toEqual([
+      { cause: "fees", from: 0, to: 0 },
+      { cause: "crash", from: 2, to: 3 },
+    ])
+  })
+
+  it("leaves out spikes in weeks the chart doesn't show", () => {
+    expect(spikeRuns(weeks, [spike("crash", "2026-06-01")])).toEqual([])
   })
 })

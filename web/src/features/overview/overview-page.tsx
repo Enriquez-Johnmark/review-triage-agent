@@ -60,8 +60,15 @@ export function OverviewPage() {
       </div>
       <Card>
         <CardContent className="space-y-8">
-          <CausesByWeekChart bars={overview.data.causesByWeek} causes={overview.data.causes} />
-          <CrashShareChart points={overview.data.crashShareByVersion} />
+          <CausesByWeekChart
+            bars={overview.data.causesByWeek}
+            causes={overview.data.causes}
+            spikes={overview.data.summary.weeklySpikes}
+          />
+          <CrashShareChart
+            points={overview.data.crashShareByVersion}
+            spikes={overview.data.summary.versionSpikes}
+          />
         </CardContent>
       </Card>
     </section>
