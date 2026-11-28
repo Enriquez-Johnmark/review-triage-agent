@@ -3,8 +3,10 @@ export const NOT_AFFILIATED = "Uses public app-store reviews. Not affiliated wit
 
 export function Footer() {
   return (
-    <footer className="border-t py-4 text-center text-xs text-muted-foreground">
-      {NOT_AFFILIATED}
+    <footer className="border-t">
+      <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-muted-foreground md:px-6">
+        {NOT_AFFILIATED}
+      </p>
     </footer>
   )
 }
