@@ -2,6 +2,20 @@
 
 The dashboard in `web/` is React with Vite, TanStack Query, shadcn/ui (Base UI, "nova" style) and Recharts. It only shows data and asks the API to act; every rule that protects an acceptance criterion stays in `src/core/` and the API.
 
+## The look (2026-11-28)
+
+Each of the owner's products has its own look (decided 2026-11-28, `docs/decisions.md`), made by following Impeccable's playbooks by hand (github.com/pbakaus/impeccable, Apache-2.0, commit `2fc5e14`: its Operate mode, craft floor, typeset, colorize, layout and polish references). The dashboard is an Operate surface, so the world lends only type, palette, density and one signature move; the navigation and controls stay the standard shadcn ones.
+
+- **World:** the newsroom wire desk and the weather bulletin: sorted items coming in, and a warning raised when a front moves through.
+- **Type:** Schibsted Grotesk, one family, self-hosted from `@fontsource-variable/schibsted-grotesk` (5.3.0). Page titles 1.375rem semibold, section titles 0.9375rem semibold, body and tables 0.875rem. Tabular figures only on counts: the face spaces commas and full stops in tabular mode, so dates and prose keep proportional figures. Monospace only for real code (the `.env` file and the key's name on the settings page).
+- **Palette** (all in `web/src/styles/globals.css`, never in components): a midnight-navy top bar (`--bar`, about `oklch(0.25 0.05 255)`) with the current page underlined in sky blue, a cool light ground, white working surfaces, navy primary buttons. Text selection, the caret, focus rings and form accents are themed from the same tokens. The dark theme follows the system setting (there is no toggle) and is composed separately, not inverted.
+- **Causes:** one categorical palette, used the same way on the chart bands, the badges, the top-causes list and the reviews page title (`web/src/lib/causes.ts`): crash is crimson, the next eight causes take slots 1–8 in the app's order, `other` is grey, and any cause past the eighth slot is folded into "Other causes". The palette comes from the `dataviz` skill's validated default, re-ordered and checked with its validator in stack order (crash, slots 1–8) for colour-blind separation, light on white and dark on the dark card; crash is a deeper red than the default so no other cause reads as red. A colour never says which cause alone: the name is always beside it, and every chart has a table view.
+- **Red** is kept for crashes, spikes and errors. Money complaints are amber (a solid "Money" badge), so they stand out without looking like a crash.
+- **Density:** high. The queue is a dense table in one white panel (one card per review on a phone); the overview puts the week's four numbers in one strip, the charts on the left and the spikes and top causes beside them; a review sits beside its reply.
+- **Signature move:** causes by week are drawn as stacked bands, crash on the baseline, and each weekly spike is raised like a weather warning: a red-tinted band over the weeks it covers, a red onset line where it began, and a flag naming the cause above the chart. App-version spikes get the same onset line and flag on the crash-share chart, and the spikes list uses the same warning icon.
+- **Icons** are lucide only: stars are drawn as icons (read out as "2 stars"), the rule checks use a cross and a tick, and no Unicode glyph stands in for an icon.
+- **Motion:** colour transitions of 150 ms on state changes only; `prefers-reduced-motion` turns them off.
+
 Before writing or reviewing React, read the skills in `.claude/skills/`:
 
 | Skill                         | Use it for                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |

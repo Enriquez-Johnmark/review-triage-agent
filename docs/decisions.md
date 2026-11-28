@@ -29,3 +29,7 @@ Every decision the owner made, dated.
 ## 2026-11-11
 
 - **Real test set, done:** 148 recent public Google Play reviews of three popular Philippine finance apps (50 each, mixed by stars), labelled in the cloud session as decided on 2026-11-07; one review in Cebuano (not one of the three languages) and one naming someone were dropped. Claude Haiku sorted 77.0% to the labelled cause, below the 85% target; the score is published as measured, and labels are not changed to raise it. The owner's spot-check of 20 (`data/spot-check.md`) is open.
+
+## 2026-11-28
+
+- **Each product gets its own look,** at the owner's request ("all of our projects and products are the same UI, make it different UI, also refine and enhance the UI/UX, not AI slop, use impeccable skills"); method: Impeccable's playbooks, followed by hand. A redesign of the look only: every page, route, piece of copy, behaviour and test stays. Here: the newsroom wire desk and the weather bulletin, in Schibsted Grotesk, with a midnight-navy bar, one colour per cause used everywhere (crash crimson, other grey), and spikes drawn on the stacked weekly cause bands like weather warnings (`docs/frontend.md`). The dark theme now follows the system setting.
